@@ -1,3 +1,19 @@
+# Things to install
+
+- Git
+- ChibiStudio (from [here](https://osdn.net/projects/chibios/))
+
+# Repository setup
+
+To download the repository:
+
+```
+git clone https://github.com/UofA-SPEAR/embedded
+cd embedded
+git submodule update --init
+```
+
+
 ## Dependencies ##
 
 You need to have the following tools installed:
