@@ -4,6 +4,12 @@ It will help if you compile (run `make -j4') at each of these steps.
 
 - [ ] Create a new branch named `onboarding-yourname`
 - [ ] copy the `chibios-example` folder to a folder named `onboarding/yourname`
+- [ ] Import this folder into ChibiStudio
+    - [ ] Open File->Import...z
+    - [ ] Choose C/C++->Existing Code as Makefile Project
+    - [ ] Choose your project name, and find the folder fro the code location.
+    - [ ] Select the Cross GCC toolchain
+    - [ ] Verify you can build, enter Ctrl+B
 - [ ] Configure the GPIO to use ADC1 on a pin in the 64 pin package of the STM32
     - [ ] Read the datasheet to determine which pins can be used with ADC1
     - [ ] Read the reference manual to determine what modes to set the pins to to be useful
