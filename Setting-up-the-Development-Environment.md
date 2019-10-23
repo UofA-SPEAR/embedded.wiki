@@ -60,16 +60,4 @@ Install the ARM GNU toolchain from the ARM website: https://developer.arm.com/to
 
 It works to build the makefile using git Bash, or anything like linux for windows, but I haven't done full integration into windows yet. (mostly because windows development sucks)
 
-## Getting started ##
-
-First we need to clone this repository, and then we can update the submodules within it,
-so that we can write the code we need.
-
-```
-git clone https://github.com/UofA-SPEAR/embedded
-cd embedded
-git submodule update --init
-```
-
-
 
