@@ -38,9 +38,19 @@ VSCode will need several extensions to work properly:
 
 ### Autocomplete & Linting
 
-Note that this is not done yet, I still have to figure out how to properly integrate this in.
+Possibly more work coming this way in the future, but it's at a decent state now.
 
-Probably the best way would be to add a module to the makefile that autogenerates the c_cpp_properties.json file in the .vscode folder.
+Unfortunately there aren't any VSCode tools for getting the include directories from a makefile setup. However, we can write our own target to output what we need. Essentially just follow these steps:
+
+- Run `make vscode_scan`
+- Delete anything inside the `includePath` variable in `c_cpp_settings.json`
+- Copy the output of `make vscode_scan` into the `includePath` variable
+- Delete the trailing comma and enter `Ctrl-Shift-I` to format the file
+- It should work now!
+
+#### Important
+
+These steps need to be run any time a change is made to the makefile, i.e. if you change which ChibiOS components you include.
 
 ### Linux
 
