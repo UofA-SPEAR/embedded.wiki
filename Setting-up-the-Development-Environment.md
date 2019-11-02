@@ -36,13 +36,15 @@ VSCode will need several extensions to work properly:
 - C/C++
 - cortex-debug
 
+There should be a different .vscode folder for each project.
+
 ### Autocomplete & Linting
 
 Possibly more work coming this way in the future, but it's at a decent state now.
 
 Unfortunately there aren't any VSCode tools for getting the include directories from a makefile setup. However, we can write our own target to output what we need. Essentially just follow these steps:
 
-- Run `make vscode_scan`
+- Run `make vscode_scan` in the project directory.
 - Delete anything inside the `includePath` variable in `c_cpp_settings.json`
 - Copy the output of `make vscode_scan` into the `includePath` variable
 - Delete the trailing comma and enter `Ctrl-Shift-I` to format the file
