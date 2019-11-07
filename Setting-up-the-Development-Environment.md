@@ -14,6 +14,7 @@ You need to have the following tools installed:
 
 - gcc-arm-none-eabi (GCC arm toolchain)
 - make tools
+    - For windows, install MSYS
 - OpenOCD
 
 # Documentation
