@@ -11,6 +11,8 @@ It will help if you compile (run `make -j4') at each of these steps.
     - [ ] Select the Cross GCC toolchain
     - [ ] Verify you can build, enter Ctrl+B
 - [ ] Configure the GPIO to use ADC1 on a pin in the 64 pin package of the STM32
+    - [ ] [Datasheet](https://www.st.com/resource/en/datasheet/stm32f303cb.pdf)
+    - [ ] [Reference Manual](https://www.st.com/content/ccc/resource/technical/document/reference_manual/4a/19/6e/18/9d/92/43/32/DM00043574.pdf/files/DM00043574.pdf/jcr:content/translations/en.DM00043574.pdf)
     - [ ] Read the datasheet to determine which pins can be used with ADC1
     - [ ] Read the reference manual to determine what modes to set the pins to to be useful
 - [ ] Configure the ADC
