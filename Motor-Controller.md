@@ -32,8 +32,8 @@
   - spear.motor.Ki: 0.0
   - spear.motor.Kd: 0.0
   - spear.motor.encoder.type: 3
-  - spear.motor.encoder.min: Minimum integer value for encoder. 0
-  - spear.motor.encoder.max: Maximum integer value for encoder. 0
+  - spear.motor.encoder.min: 0
+  - spear.motor.encoder.max: 0
   - spear.motor.encoder.to-radians: 1.0
   - spear.motor.encoder.endstop_min: 0
   - spear.motor.encoder.endstop_max: 0
@@ -52,8 +52,8 @@
   - spear.motor.Ki: 0.0
   - spear.motor.Kd: 0.0
   - spear.motor.encoder.type: 3
-  - spear.motor.encoder.min: Minimum integer value for encoder. 0
-  - spear.motor.encoder.max: Maximum integer value for encoder. 0
+  - spear.motor.encoder.min: 0
+  - spear.motor.encoder.max: 0
   - spear.motor.encoder.to-radians: 1.0
   - spear.motor.encoder.endstop_min: 0
   - spear.motor.encoder.endstop_max: 0
@@ -72,8 +72,8 @@
   - spear.motor.Ki: 0.0
   - spear.motor.Kd: 0.0
   - spear.motor.encoder.type: 3
-  - spear.motor.encoder.min: Minimum integer value for encoder. 0
-  - spear.motor.encoder.max: Maximum integer value for encoder. 0
+  - spear.motor.encoder.min: 0
+  - spear.motor.encoder.max: 0
   - spear.motor.encoder.to-radians: 1.0
   - spear.motor.encoder.endstop_min: 0
   - spear.motor.encoder.endstop_max: 0
@@ -92,8 +92,8 @@
   - spear.motor.Ki: 0.0
   - spear.motor.Kd: 0.0
   - spear.motor.encoder.type: 3
-  - spear.motor.encoder.min: Minimum integer value for encoder. 0
-  - spear.motor.encoder.max: Maximum integer value for encoder. 0
+  - spear.motor.encoder.min: 0
+  - spear.motor.encoder.max: 0
   - spear.motor.encoder.to-radians: 1.0
   - spear.motor.encoder.endstop_min: 0
   - spear.motor.encoder.endstop_max: 0
