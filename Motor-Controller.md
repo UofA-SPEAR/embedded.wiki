@@ -21,6 +21,83 @@
 \* Units for length do not matter as long as they are the same unit
 ## Actuator ID's
 
-## Node Map
+## Current configuration
+### Front right motor
+  - node ID: 31
+  - board ID: 1
+  - spear.motor.enabled: True
+  - spear.motor.actuator_id: 41
+  - spear.motor.reversed: False
+  - spear.motor.Kp:  0.003
+  - spear.motor.Ki: 0.0
+  - spear.motor.Kd: 0.0
+  - spear.motor.encoder.type: 3
+  - spear.motor.encoder.min: Minimum integer value for encoder. 0
+  - spear.motor.encoder.max: Maximum integer value for encoder. 0
+  - spear.motor.encoder.to-radians: 1.0
+  - spear.motor.encoder.endstop_min: 0
+  - spear.motor.encoder.endstop_max: 0
+  - spear.motor.linear.support_length: 0
+  - spear.motor.linear.arm_length: 0
+  - spear.motor.linear.length_min: 0
+  - spear.motor.linear.length_max: 0
 
-## Wiring
+### Back right motor
+  - node ID: 33
+  - board ID: 3
+  - spear.motor.enabled: True
+  - spear.motor.actuator_id: 43
+  - spear.motor.reversed: False
+  - spear.motor.Kp:  0.003
+  - spear.motor.Ki: 0.0
+  - spear.motor.Kd: 0.0
+  - spear.motor.encoder.type: 3
+  - spear.motor.encoder.min: Minimum integer value for encoder. 0
+  - spear.motor.encoder.max: Maximum integer value for encoder. 0
+  - spear.motor.encoder.to-radians: 1.0
+  - spear.motor.encoder.endstop_min: 0
+  - spear.motor.encoder.endstop_max: 0
+  - spear.motor.linear.support_length: 0
+  - spear.motor.linear.arm_length: 0
+  - spear.motor.linear.length_min: 0
+  - spear.motor.linear.length_max: 0
+
+### Front left motor
+  - node ID: 35
+  - board ID: 5
+  - spear.motor.enabled: True
+  - spear.motor.actuator_id: 45
+  - spear.motor.reversed: True
+  - spear.motor.Kp:  0.003
+  - spear.motor.Ki: 0.0
+  - spear.motor.Kd: 0.0
+  - spear.motor.encoder.type: 3
+  - spear.motor.encoder.min: Minimum integer value for encoder. 0
+  - spear.motor.encoder.max: Maximum integer value for encoder. 0
+  - spear.motor.encoder.to-radians: 1.0
+  - spear.motor.encoder.endstop_min: 0
+  - spear.motor.encoder.endstop_max: 0
+  - spear.motor.linear.support_length: 0
+  - spear.motor.linear.arm_length: 0
+  - spear.motor.linear.length_min: 0
+  - spear.motor.linear.length_max: 0
+
+### Back left motor
+  - node ID: 34
+  - board ID: 4
+  - spear.motor.enabled: True
+  - spear.motor.actuator_id: 44
+  - spear.motor.reversed: True
+  - spear.motor.Kp:  0.003
+  - spear.motor.Ki: 0.0
+  - spear.motor.Kd: 0.0
+  - spear.motor.encoder.type: 3
+  - spear.motor.encoder.min: Minimum integer value for encoder. 0
+  - spear.motor.encoder.max: Maximum integer value for encoder. 0
+  - spear.motor.encoder.to-radians: 1.0
+  - spear.motor.encoder.endstop_min: 0
+  - spear.motor.encoder.endstop_max: 0
+  - spear.motor.linear.support_length: 0
+  - spear.motor.linear.arm_length: 0
+  - spear.motor.linear.length_min: 0
+  - spear.motor.linear.length_max: 0
