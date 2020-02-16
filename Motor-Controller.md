@@ -20,6 +20,18 @@
 
 \* Units for length do not matter as long as they are the same unit
 ## Actuator ID's
+### Drive control
+  - Front right motor: 41
+  - Back right motor 43
+  - Front left motor: 45
+  - Back left motor: 44
+### Arm control
+  - Hand:
+  - Wrist left motor:
+  - Wrist right motor:
+  - Elbow:
+  - Shoulder pitch:
+  - Shoulder yaw:
 
 ## Current configuration
 ### Front right motor
