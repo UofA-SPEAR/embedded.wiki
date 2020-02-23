@@ -32,6 +32,14 @@ make -j
 sudo make install
 ```
 
+## Embedded Toolchain Installation
+
+### Linux
+
+Download the x86_64 linux version from [here](https://developer.arm.com/tools-and-software/open-source-software/developer-tools/gnu-toolchain/gnu-rm/downloads), and extract it somewhere.
+
+Then you can simply [add it to your path.](https://unix.stackexchange.com/questions/26047/how-to-correctly-add-a-path-to-path)
+
 # Documentation
 
 - [ChibiOS Documentation](http://www.chibios.org/dokuwiki/doku.php?id=chibios:documentation:start)
