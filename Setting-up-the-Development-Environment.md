@@ -17,6 +17,21 @@ You need to have the following tools installed:
     - For windows, install MSYS
 - OpenOCD
 
+## OpenOCD Installation
+
+(On debian-based systems)
+
+```
+sudo apt install make libtool pkg-config autoconf automake build-essential git libusb-1.0-0-dev
+git clone git://git.code.sf.net/p/openocd/code openocd
+cd openocd
+./bootstrap
+./configure
+# After you configure, make sure ST-Link support is enabled
+make -j
+sudo make install
+```
+
 # Documentation
 
 - [ChibiOS Documentation](http://www.chibios.org/dokuwiki/doku.php?id=chibios:documentation:start)
