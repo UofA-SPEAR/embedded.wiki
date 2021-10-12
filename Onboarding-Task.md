@@ -54,7 +54,7 @@ Edit `src/main.c`
 Add the following:
 
 ```c
-static struct hal_adc_config adc1_config = {
+static ADCConfig adc1_config = {
   .difsel = 0,
 };
 
