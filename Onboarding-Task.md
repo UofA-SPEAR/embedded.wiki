@@ -3,10 +3,6 @@
 Not a comprehensive guide to ChibiOS, or embedded development, hopefully just
 a step-by-step guide that gives you a vague idea of how things work.
 
-## Install dev environment
-
-TODO I'm not even sure what the actual process is rn, I just wing it :P
-
 ## Get your bearings.
 
 Take a look around the repo, and just see where things are, if it doesn't make sense,
@@ -27,7 +23,156 @@ Copy blinky to new folder named `<yourname>_onboarding`.
 
 Explain how to copy/set VSCode configurations (using c_cpp_properties.py script and launch.json)
 
-## Configure
+## Change out blinky
+
+This will be a simple exercise, maybe shows some way that we solve problems.
+
+First include the NodeStatus message type:
+```c
+#include "uavcan/protocol/NodeStatus.h"
+```
+
+### Node tracking structure
+
+First we create a fairly simple structure and set of variables to maintain a simple list.
+
+```c
+// Struct to declare a node seen.
+typedef struct {
+  uint8_t node_id;
+  systime_t last_seen;
+} bus_node_id;
+
+#define NUM_NODES_TO_WATCH 10
+// List of nodes seen on bus (as determined by NodeStatus messages)
+static bus_node_id active_nodes[NUM_NODES_TO_WATCH];
+static uint8_t num_active_nodes = 0;
+```
+
+We want to know the node ids, and the time we saw them last, so we can keep track
+of which nodes we've seen, and detect when they've gone offline.
+
+Also create an array, and a variable to track the length of this list seperately.
+
+Explain everything is static so that it stays inside of this compilation unit,
+and no other portions of code can accidentally link to these variables, which
+could cause issues.
+
+`num_active_nodes` set to 0 so that it will be safe by default.
+
+### Node tracking function
+
+```c
+static void delete_active_node_entry(uint8_t index) {
+  for (int i = index; i < num_active_nodes - 1; i++) {
+    active_nodes[i] = active_nodes[i+1];
+    num_active_nodes -= 1;
+  }
+}
+
+static void watch_heartbeat(CanardInstance* ins, CanardRxTransfer* transfer) {
+  (void)ins;
+  uavcan_protocol_NodeStatus status;
+  int32_t rc = uavcan_protocol_NodeStatus_decode(transfer, transfer->payload_len, &status, NULL);
+  if (rc < 0) {
+    // Error! In an actual application we would want to add some logging or something
+    // to indicate this, but here it doesn't matter
+    return;
+  }
+
+  // Search for an existing entry, and update it if found
+  bool entry_exists = false;
+  for (int i = 0; i < num_active_nodes; i++) {
+    if (active_nodes[i].node_id == transfer->source_node_id) {
+      entry_exists = true;
+      active_nodes[i].last_seen = chVTGetSystemTime();
+    }
+  }
+
+  // If we haven't seen this already and our list isn't full, add it to the list
+  if (!entry_exists && num_active_nodes < NUM_NODES_TO_WATCH) {
+    active_nodes[num_active_nodes].node_id = transfer->source_node_id;
+    active_nodes[num_active_nodes].last_seen = chVTGetSystemTime();
+    num_active_nodes += 1;
+  }
+
+  // Clean up old nodes - we should be receiving these message types at least once
+  // per second for each node on the bus, so cleanup is fine to handle hear (frequent
+  // enough to actually catch nodes going down, and not too much to handle for frequent
+  // message types)
+  systime_t time = chVTGetSystemTime();
+  for (int i = 0; i < num_active_nodes; i++) {
+    if (TIME_I2MS(time - active_nodes[i].last_seen) > 5000) {
+      // Delete entry in place
+      delete_active_node_entry(i);
+      // Next entry is now in this entry's place, we need to check this spot again
+      i -= 1;
+    }
+  }
+}
+```
+
+Explain libcanard stuff:
+- Function signature needs to be this form to match handler type (elaborate when registering handler)
+- process to decode NodeStatus message
+- fairly standard C, do I need to explain much here?
+- chVTGetSystemTime() and TIME_I2MS(), explain what they do and why they're used
+- potential pitfalls of wrapping timestamp (need to actually figure out what happens here)
+
+### Modify blinky thread
+
+```c
+// Small extra blinker thread to indicate we are alive.
+static THD_WORKING_AREA(waHeartbeatThread, 128);
+static THD_FUNCTION(HeartbeatThread, arg) {
+  (void)arg;
+  while (1) {
+    // Blink N times for N nodes seen
+    for (int i = 0; i < num_active_nodes; i++) {
+      palSetLine(LINE_LED);
+      chThdSleepMilliseconds(200);
+      palClearLine(LINE_LED);
+      chThdSleepMilliseconds(200);
+    }
+
+    // Long delay between sets of blinks
+    chThdSleepMilliseconds(1000);
+  }
+}
+```
+
+Fairly self explanatory, just do a quick explanation.
+
+### Register message handler
+
+```c
+static void watch_heartbeat(CanardInstance* ins, CanardRxTransfer* transfer);
+can_msg_handler can_broadcast_handlers[] = {
+  CAN_MSG_HANDLER(UAVCAN_PROTOCOL_NODESTATUS_ID, UAVCAN_PROTOCOL_NODESTATUS_SIGNATURE, watch_heartbeat),
+  CAN_MSG_HANDLER_END,
+};
+can_msg_handler can_request_handlers[] = {CAN_MSG_HANDLER_END};
+```
+
+Explain that we declare the prototype up here so we can put the function definition wherever.
+
+We use these structures as convenient methods to register a message handler. Each one looks for
+a specific message ID and signature, and when one of those comes in, passes that to the function you give.
+Macros are used as convenience, and to reduce text bloat.
+
+```c
+  void (*handler)(CanardInstance* ins, CanardRxTransfer* transfer);
+```
+
+Function pointer to handler, you have to follow this to implement a handler. Build
+will fail if this is incorrect, so don't worry too much. The error message can be a bit
+obtuse though.
+
+Once this is done, it should blink!
+
+## ADC Reading Exercise
+
+### Configure
 
 Start in `cfg`.
 
@@ -100,7 +245,7 @@ Peripheral-specific:
 - Set the highest sample time for the most accurate value on channel 1
 - Use channel 1 as first capture in sequence - length is set by driver, so we can ignore setting that
 
-### Now configure hardware:
+#### Now configure hardware:
 
 Add the following after starting heartbeat thread:
 
@@ -110,7 +255,7 @@ Add the following after starting heartbeat thread:
 
 ```
 
-## Reading ADC value
+### Reading ADC value
 
 Add a new thread:
 
@@ -152,7 +297,7 @@ in `board.h` in the SPEEDY_CONFIG_F3 folder, but it doesn't include this one.
 Then we start ADC thread, and give it access to the waAdcThread, where the stack is placed.
 (maybe brief overview/reminder of stack?)
 
-## Send value over CAN
+### Send value over CAN
 
 Hijacking a v0 message type, situation should be improved with v1, but for now
 making new types is annoying and out of scope
@@ -212,19 +357,3 @@ Message buffer of maximum message size, then create the message. Use the generat
 to serialize into that buffer (saving the length).
 Finally, broadcast message with signature and ID. Note that this just enques message onto a list,
 transmission will be handled in `can_handle_forever`.
-
-
-## Change out blinky
-
-TODO
-
-But generally I want to modify it so the blinky does a quick blink, one for
-each node it sees a Heartbeat from.
-
-This will need:
-- Heartbeat subscription
-- message passing into heartbeat thread (probably just a global var that hearbeat only reads from)
-  - probably want to introduce concept of message passing (mailboxes, events, etc.)
-- Little list structure to hold up to N node IDs (maybe all 127?)
-- Basic blinky logic
-
