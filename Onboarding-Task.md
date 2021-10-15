@@ -23,6 +23,12 @@ Copy blinky to new folder named `<yourname>_onboarding`.
 
 Explain how to copy/set VSCode configurations (using c_cpp_properties.py script and launch.json)
 
+## Explanation of how blinky works
+
+Just a simple overview so people know how the code functions.
+
+I should add code samples of main.c, instead of relying on people being able to follow along through the file.
+
 ## Change out blinky
 
 This will be a simple exercise, maybe shows some way that we solve problems.
@@ -210,8 +216,15 @@ static ADCConversionGroup measure_conversion = {
   .error_cb = NULL,
   .cfgr = 0,
   .tr1 = 0,
-  .smpr = {0b111 << ADC_SMPR1_SMP1_Pos, 0},
-  .sqr = {1 << ADC_SQR1_SQ1_Pos, 0, 0, 0},
+  .smpr = {
+    ADC_SMPR1_SMP_AN1(ADC_SMPR_SMP_601P5),
+    0
+  },
+  .sqr = {
+    ADC_SQR1_SQ1_N(1),
+    0,
+    0,
+    0},
 };
 ```
 
