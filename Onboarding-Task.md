@@ -1,3 +1,9 @@
+
+# 2022 NOTE
+This page is not 100% finished and is not being worked on anymore, so it will not function as a complete tutorial. Some stuff here still might be useful for new members though, so we won't delete it quite yet. For more beginner and on-boarding material, take a look at the stuff in the examples folder
+
+
+
 # Onboarding task
 
 Not a comprehensive guide to ChibiOS, or embedded development, hopefully just
