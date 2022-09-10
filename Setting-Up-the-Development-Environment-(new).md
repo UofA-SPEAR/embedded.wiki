@@ -30,6 +30,7 @@ export PATH="$PATH:<FULL PATH TO YOUR TOOLCHAIN BIN FOLDER>"
 ```
 In my case, the full path was /home/jack/tools/gcc-arm-none-eabi-10.3-2021.10/bin
 
+After this, run `source .bash_profile` so BASH starts using the new file.
 
 ### openOCD
 
@@ -45,13 +46,25 @@ cd openocd
 make -j
 sudo make 
 
-
+```
 ## Cmake
-```
-sudo apt install cmake, ninja-build
-```
 
-#Setting everything UP
+
+```
+sudo apt install cmake ninja-build
+```
+## Setting everything up
+Run the follwing to clode the embedded repo and download submodules
+
+
+git clone https://github.com/UofA-SPEAR/embedded
+cd embedded
+git submodule update --init
+
+
+Enter the blinky directory with `cd examples/blinky` and open VSCode with `code .`. Bring up the VScode command pallet with CTRL-SHIFT-P and find the CMAKE command for selecting a kit. Select the option which has "arm-none-eabi" in it.
+
+
 
 
 
