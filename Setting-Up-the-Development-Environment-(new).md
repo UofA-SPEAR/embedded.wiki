@@ -64,9 +64,13 @@ git submodule update --init
 
 Enter the blinky directory with `cd examples/blinky` and open VSCode with `code .`. Bring up the VScode command pallet with CTRL-SHIFT-P and find the CMAKE command for selecting a kit. Select the option which has "arm-none-eabi" in it.
 
+After this it should be ready to run. Press F5 or select Run > Start Debugging to build. If your results look somthing like the image below, then its probably working
 
 
+![temp](https://user-images.githubusercontent.com/55570002/189536355-6561c840-9296-47d6-87ee-bcf36f9ab2f4.png)
 
+
+If its still not working, the issue is probably either with cmake, or your $PATH.
 
 
 
