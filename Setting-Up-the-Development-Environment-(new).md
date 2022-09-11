@@ -70,7 +70,7 @@ After this it should be ready to run. Press F5 or select Run > Start Debugging t
 ![temp](https://user-images.githubusercontent.com/55570002/189536355-6561c840-9296-47d6-87ee-bcf36f9ab2f4.png)
 
 
-If its still not working, the issue is probably either with cmake, or your $PATH.
+If its still not working, the issue is probably either with cmake, or your $PATH. Check that the toolchain is added to your path and make sure you have the right Cmake kit selected. Ask for help if you still have no luck.
 
 
 
