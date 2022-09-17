@@ -4,12 +4,12 @@ Linux is the environment supported for development. Thankfully, UofA students ca
 
 ## Installing VMware
 
-Go to [onthehub](ualberta.onthehub.com) and login with your UofA CCID and password. Under products for students will be a verion of VMWare workstation pro, (as of writing this, its 16.x). Add it to your cart and check it out to obtain a product key.
+Go to [onthehub](ualberta.onthehub.com) and login with your UofA CCID and password. Under products for students will be a version of VMWare workstation pro, (as of writing this, its 16.x). Add it to your cart and check it out to obtain a product key.
 
 Now you can simply [download and install VMWare](https://www.vmware.com/ca/products/workstation-player/workstation-player-evaluation.html). During the installation practice it will ask for your product key.
 
 ## Installing Ubuntu
-Go to the [Ubuntu Download Page](https://ubuntu.com/download/desktop) and downloaded the current LTS version of Ubuntu. Once its downloaded, open up VMWare.  (Should include a video for setting up ubuntu on VMware)
+Go to the [Ubuntu Download Page](https://ubuntu.com/download/desktop) and downloaded the current LTS version of Ubuntu. Once its downloaded, open up VMWare.  The setup process is pretty easy, [here](https://www.youtube.com/watch?v=9rUhGWijf9U) is a video going over it in detail
 
 
 ## VSCode
