@@ -9,9 +9,7 @@ Go to [onthehub](ualberta.onthehub.com) and login with your UofA CCID and passwo
 Now you can simply [download and install VMWare](https://www.vmware.com/ca/products/workstation-player/workstation-player-evaluation.html). During the installation practice it will ask for your product key.
 
 ## Installing Ubuntu
-Go to the [Ubuntu Download Page](https://ubuntu.com/download/desktop) and downloaded the current LTS version of Ubuntu. Once its downloaded, open up VMWare. (actually should go through this process myself again to be more exact
-
-
+Go to the [Ubuntu Download Page](https://ubuntu.com/download/desktop) and downloaded the current LTS version of Ubuntu. Once its downloaded, open up VMWare.  (Should include a video for setting up ubuntu on VMware)
 
 
 ## VSCode
