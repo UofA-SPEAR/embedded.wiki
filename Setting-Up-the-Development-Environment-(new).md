@@ -54,8 +54,9 @@ sudo apt install cmake ninja-build
 ## Setting everything up
 Run the following to code the embedded repo and download submodules
 
-
+```
 git clone https://github.com/UofA-SPEAR/embedded
+```
 cd embedded
 git submodule update --init
 
