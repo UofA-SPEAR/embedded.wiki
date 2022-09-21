@@ -56,10 +56,9 @@ Run the following to code the embedded repo and download submodules
 
 ```
 git clone https://github.com/UofA-SPEAR/embedded
-```
 cd embedded
 git submodule update --init
-
+```
 
 Enter the blinky directory with `cd examples/blinky` and open VSCode with `code .`. Bring up the VScode command pallet with CTRL-SHIFT-P and find the CMAKE command for selecting a kit. Select the option which has "arm-none-eabi" in it.
 
