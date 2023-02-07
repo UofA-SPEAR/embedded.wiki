@@ -18,38 +18,8 @@ VScode is the main IDE supported. Go to [their website](https://code.visualstudi
 
 ## Installing tools
 
-### ARM Toolchain
-
-Go [here](https://developer.arm.com/downloads/-/gnu-rm), download the toolchain and extract it somewhere, (I placed mine in ~/tools/gcc-arm-none-eabi-10.3-2021.10). We need to add the bin folder of the toolchain to our $PATH, so open .bash_profile with your preferred text editor
- and add the following: 
-
 ```
-export PATH="$PATH:<FULL PATH TO YOUR TOOLCHAIN BIN FOLDER>"
-```
-In my case, the full path was /home/jack/tools/gcc-arm-none-eabi-10.3-2021.10/bin
-
-After this, run `source .bash_profile` so BASH starts using the new file.
-
-### openOCD
-
-Simply enter the following into your terminal:
-
-```
-sudo apt install make libtool pkg-config autoconf automake build-essential git libusb-1.0-0-dev
-git clone git://git.code.sf.net/p/openocd/code openocd
-cd openocd
-./bootstrap
-./configure
-# After you configure, make sure ST-Link support is enabled
-make -j
-sudo make 
-
-```
-## Cmake
-
-
-```
-sudo apt install cmake ninja-build
+sudo apt install cmake ninja-build openocd gcc-arm-none-eabi libnewlib-arm-none-eabi git
 ```
 ## Setting everything up
 Run the following to clone the embedded repo and download submodules
